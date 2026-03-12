@@ -11,8 +11,8 @@ class KNMI:
     API_URL = "https://api.dataplatform.knmi.nl/open-data"
     API_VERSION = "v1"
 
-    DATASET_NAME = "harmonie_arome_cy40_p1"
-    DATASET_VERSION = "0.2"
+    DATASET_NAME = "harmonie_arome_cy43_p1"
+    DATASET_VERSION = "1.0"
 
     BASE_URL = f"{API_URL}/{API_VERSION}/datasets/{DATASET_NAME}/versions/{DATASET_VERSION}"
 
@@ -102,7 +102,7 @@ class KNMI:
             self._logger.error("No files found for dataset")
             return None
 
-        self._logger.info(f"Retrieved latest file from API")
+        self._logger.info("Retrieved latest file from API")
         latest = files[-1]
         return latest.get("filename")
 
